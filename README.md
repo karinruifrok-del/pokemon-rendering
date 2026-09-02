@@ -1,4 +1,14 @@
-Here comes the explanation of the assignment
+# Pokemon Application
+A next.js app
+
+## Folder sturcture
+    - app/profile -> Profile page
+    - app/components -> (Shared) components
+
+
+
+
+# Steps for building project:
 
 I need to build three pages.
 1. Static page with info about myself
