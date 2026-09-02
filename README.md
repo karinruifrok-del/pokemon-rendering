@@ -4,9 +4,7 @@ A next.js app
 ## Folder sturcture
     - app/profile -> Profile page
     - app/components -> (Shared) components
-
-
-
+    - app/pokemon -> Rendered pokemons
 
 # Steps for building project:
 

@@ -36,6 +36,7 @@ export default function NavBar() {
             <Titel>Pokémon Application</Titel>
             <NavLinks>
                 <NavLink href="/">Home</NavLink>
+                <NavLink href="/pokemon">Pokemon</NavLink>
                 <NavLink href="/profile">Profile</NavLink>
             </NavLinks>
         </Nav>
