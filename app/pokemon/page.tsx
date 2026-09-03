@@ -30,6 +30,16 @@ export default function PokemonPage() {
     /*Destructures the values returned from the usePokemonList hook, including the list of Pokémon, loading state, current page, total pages, and functions to handle pagination*/
     const { pokemonList, loading, error, currentPage, totalPages, handleNext, handlePrevious } = usePokemonList();
 
+    const onNext = () => {
+        handleNext();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const onPrevious = () => {
+        handlePrevious();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     return (
         <div>
             <Title>Pokemon Page</Title>
@@ -37,8 +47,8 @@ export default function PokemonPage() {
             <PokemonPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onNext={handleNext}
-                onPrevious={handlePrevious}
+                onNext={onNext}
+                onPrevious={onPrevious}
             />
 
             {loading ? (
@@ -52,8 +62,8 @@ export default function PokemonPage() {
             <PokemonPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onNext={handleNext}
-                onPrevious={handlePrevious}
+                onNext={onNext}
+                onPrevious={onPrevious}
             />
         </div>
     );

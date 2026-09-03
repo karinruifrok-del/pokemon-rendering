@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Pokemon } from "../types/pokemon.types";
 import { Grid, Card, PokemonImage, PokemonName } from "./pokemonGrid.styles";
 
