@@ -29,6 +29,15 @@ export const NavLink = styled.a`
   }
 `;
 
+type NavbarLinkType = {
+  title: string;
+  href: string;
+};
+
+const NAVBAR_LINKS: NavbarLinkType[] = [
+  { title: "Home", href: "/" },
+  { title: "Profile", href: "/profile" },
+];
 
 export default function NavBar() {
   return (
