@@ -13,6 +13,7 @@ export function usePokemonList() {
 
     useEffect(() => {
         async function fetchPokemon() {
+            setLoading(true);
             try {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${LIMIT}&offset=${offset}`);
                 if (!response.ok) {

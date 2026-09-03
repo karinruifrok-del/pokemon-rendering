@@ -12,6 +12,13 @@ const Title = styled.h1`
   color: #1a1a1a;
 `;
 
+const Loading = styled.p`
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  color: #666;
+`;
+
 export default function PokemonPage() {
     /*Destructures the values returned from the usePokemonList hook, including the list of Pokémon, loading state, current page, total pages, and functions to handle pagination*/
     const { pokemonList, loading, currentPage, totalPages, handleNext, handlePrevious } = usePokemonList();
@@ -20,27 +27,25 @@ export default function PokemonPage() {
         <div>
             <Title>Pokemon Page</Title>
 
+            <PokemonPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onNext={handleNext}
+                onPrevious={handlePrevious}
+            />
+
             {loading ? (
-                <p>Loading...</p>
+                <Loading>Loading...</Loading>
             ) : (
-                <>
-                    <PokemonPagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onNext={handleNext}
-                        onPrevious={handlePrevious}
-                    />
-
-                    <PokemonGrid pokemonList={pokemonList} />
-
-                    <PokemonPagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onNext={handleNext}
-                        onPrevious={handlePrevious}
-                    />
-                </>
+                <PokemonGrid pokemonList={pokemonList} />
             )}
+
+            <PokemonPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onNext={handleNext}
+                onPrevious={handlePrevious}
+            />
         </div>
     );
 }  
