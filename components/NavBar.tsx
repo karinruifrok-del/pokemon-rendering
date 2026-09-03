@@ -45,9 +45,9 @@ export default function NavBar() {
     <Nav>
       <Titel>Pokémon Application</Titel>
       <NavLinks>
-        {NAVBAR_LINKS.map((link) => (
-          <NavLink key={link.href} href={link.href}>
-            {link.title}
+        {NAVBAR_LINKS.map((navLink) => (
+          <NavLink key={navLink.href} href={navLink.href}>
+            {navLink.title}
           </NavLink>
         ))}
       </NavLinks>

@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import PokemonGrid from '../../features/pokemon/pokemonGrid/PokemonGrid';
 import PokemonPagination from '@/features/pokemon/pokemonPagination/PokemonPagination';
 import { usePokemonList } from '@/features/pokemon/hooks/usePokemonList';
+import { usePagination } from '@/features/pokemon/hooks/usePagination';
 
 
 const Title = styled.h1`
@@ -27,18 +28,8 @@ const ErrorMessage = styled.p`
 `;
 
 export default function PokemonPage() {
-    /*Destructures the values returned from the usePokemonList hook, including the list of Pokémon, loading state, current page, total pages, and functions to handle pagination*/
-    const { pokemonList, loading, error, currentPage, totalPages, handleNext, handlePrevious } = usePokemonList();
-
-    const onNext = () => {
-        handleNext();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    const onPrevious = () => {
-        handlePrevious();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+    const { offset, setTotalCount, currentPage, totalPages, handleNext, handlePrevious } = usePagination();
+    const { pokemonList, loading, error } = usePokemonList(offset, setTotalCount);
 
     return (
         <div>
@@ -47,8 +38,8 @@ export default function PokemonPage() {
             <PokemonPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onNext={onNext}
-                onPrevious={onPrevious}
+                handleNext={handleNext}
+                handlePrevious={handlePrevious}
             />
 
             {loading ? (
@@ -62,8 +53,8 @@ export default function PokemonPage() {
             <PokemonPagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onNext={onNext}
-                onPrevious={onPrevious}
+                handleNext={handleNext}
+                handlePrevious={handlePrevious}
             />
         </div>
     );

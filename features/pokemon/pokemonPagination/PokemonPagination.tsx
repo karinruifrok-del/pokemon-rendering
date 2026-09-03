@@ -3,12 +3,22 @@ import { PaginationControls, PageButton } from './pokemonPagination.styles';
 type PokemonPaginationProps = {
     currentPage: number;
     totalPages: number;
-    onNext: () => void;
-    onPrevious: () => void;
+    handleNext: () => void;
+    handlePrevious: () => void;
 };
 
 /*Can also do props.PokemonPaginationProps, but destructuring is cleaner. This way i dont have to use props.something*/
-export default function PokemonPagination({ currentPage, totalPages, onNext, onPrevious }: PokemonPaginationProps) {
+export default function PokemonPagination({ currentPage, totalPages, handleNext, handlePrevious }: PokemonPaginationProps) {
+    const onNext = () => {
+        handleNext();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const onPrevious = () => {
+        handlePrevious();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     return (
         <PaginationControls>
             <PageButton onClick={onPrevious} disabled={currentPage === 1}>

@@ -1,16 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Pokemon } from '../types/pokemon.types';
+import { LIMIT } from './usePagination';
 
-const LIMIT = 20; // Number of Pokémon to fetch for each page
-
-export function usePokemonList() {
+export function usePokemonList(offset: number, setTotalCount: (count: number) => void) {
     const [pokemonList, setPokemonList] = useState<Pokemon[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    /*Tracks which page you are on*/
-    const [offset, setOffset] = useState(0);
-    /*total pokemons in API*/
-    const [totalCount, setTotalCount] = useState(0);
 
     useEffect(() => {
         async function fetchPokemon() {
@@ -62,18 +57,5 @@ export function usePokemonList() {
         /*triggers the useEffect when offset changes. This will fetch the next 20 pokemons when the user clicks the next button*/
     }, [offset]);
 
-    /*Calculates the current page and total pages based on the offset and total count of Pokémon*/
-    const currentPage = offset / LIMIT + 1;
-    /*Calculates the total number of pages based on the total count of Pokémon and the limit per page. rounds up, so we don't miss any Pokémon on for example the last page*/
-    const totalPages = Math.ceil(totalCount / LIMIT);
-
-    const handleNext = () => {
-        if (offset + LIMIT < totalCount) setOffset(offset + LIMIT);
-    };
-
-    const handlePrevious = () => {
-        if (offset - LIMIT >= 0) setOffset(offset - LIMIT);
-    };
-
-    return { pokemonList, loading, error, currentPage, totalPages, handleNext, handlePrevious };
+    return { pokemonList, loading, error };
 }
