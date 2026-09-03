@@ -31,14 +31,14 @@ export const NavLink = styled.a`
 
 
 export default function NavBar() {
-    return (
-        <Nav>
-            <Titel>Pokémon Application</Titel>
-            <NavLinks>
-                <NavLink href="/">Home</NavLink>
-                <NavLink href="/pokemon">Pokemon</NavLink>
-                <NavLink href="/profile">Profile</NavLink>
-            </NavLinks>
-        </Nav>
-    );
+  return (
+    <Nav>
+      <Titel>Pokémon Application</Titel>
+      <NavLinks>
+        <NavLink href="/">Home</NavLink>
+        <NavLink href="/pokemon">Pokémon</NavLink>
+        <NavLink href="/profile">Profile</NavLink>
+      </NavLinks>
+    </Nav>
+  );
 }

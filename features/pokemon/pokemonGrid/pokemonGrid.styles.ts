@@ -1,0 +1,38 @@
+import styled from 'styled-components';
+
+export const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+`;
+
+export const Card = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #e0e0e0;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+`;
+
+export const PokemonImage = styled.img`
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+`;
+
+export const PokemonName = styled.p`
+  margin-top: 0.5rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #1a1a1a;
+  font-size: 1.3rem;
+`;
