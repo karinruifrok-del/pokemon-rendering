@@ -19,9 +19,16 @@ const Loading = styled.p`
   color: #666;
 `;
 
+const ErrorMessage = styled.p`
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  color: red;
+`;
+
 export default function PokemonPage() {
     /*Destructures the values returned from the usePokemonList hook, including the list of Pokémon, loading state, current page, total pages, and functions to handle pagination*/
-    const { pokemonList, loading, currentPage, totalPages, handleNext, handlePrevious } = usePokemonList();
+    const { pokemonList, loading, error, currentPage, totalPages, handleNext, handlePrevious } = usePokemonList();
 
     return (
         <div>
@@ -36,6 +43,8 @@ export default function PokemonPage() {
 
             {loading ? (
                 <Loading>Loading...</Loading>
+            ) : error ? (
+                <ErrorMessage>{error}</ErrorMessage>
             ) : (
                 <PokemonGrid pokemonList={pokemonList} />
             )}

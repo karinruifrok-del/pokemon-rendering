@@ -6,6 +6,7 @@ const LIMIT = 20; // Number of Pokémon to fetch for each page
 export function usePokemonList() {
     const [pokemonList, setPokemonList] = useState<Pokemon[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     /*Tracks which page you are on*/
     const [offset, setOffset] = useState(0);
     /*total pokemons in API*/
@@ -14,6 +15,7 @@ export function usePokemonList() {
     useEffect(() => {
         async function fetchPokemon() {
             setLoading(true);
+            setError(null);
             try {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${LIMIT}&offset=${offset}`);
                 if (!response.ok) {
@@ -50,6 +52,7 @@ export function usePokemonList() {
                 /*runs when something in the function went wrong. This will log the error to the console*/
             } catch (error) {
                 console.error('Error fetching Pokemon data:', error);
+                setError('Something went wrong loading the Pokémons. Please try again.');
             } finally {
                 setLoading(false);
             }
@@ -72,5 +75,5 @@ export function usePokemonList() {
         if (offset - LIMIT >= 0) setOffset(offset - LIMIT);
     };
 
-    return { pokemonList, loading, currentPage, totalPages, handleNext, handlePrevious };
+    return { pokemonList, loading, error, currentPage, totalPages, handleNext, handlePrevious };
 }
