@@ -36,6 +36,7 @@ type NavbarLinkType = {
 
 const NAVBAR_LINKS: NavbarLinkType[] = [
   { title: "Home", href: "/" },
+  { title: "Pokémon", href: "/pokemon" },
   { title: "Profile", href: "/profile" },
 ];
 
@@ -44,9 +45,11 @@ export default function NavBar() {
     <Nav>
       <Titel>Pokémon Application</Titel>
       <NavLinks>
-        <NavLink href="/">Home</NavLink>
-        <NavLink href="/pokemon">Pokémon</NavLink>
-        <NavLink href="/profile">Profile</NavLink>
+        {NAVBAR_LINKS.map((link) => (
+          <NavLink key={link.href} href={link.href}>
+            {link.title}
+          </NavLink>
+        ))}
       </NavLinks>
     </Nav>
   );
