@@ -31,6 +31,9 @@ export default function PokemonPage() {
     const { offset, setTotalCount, currentPage, totalPages, handleNext, handlePrevious } = usePagination();
     const { pokemonList, loading, error } = usePokemonList(offset, setTotalCount);
 
+    if (loading) return (<Loading>Loading...</Loading>)
+    if (error) return (<ErrorMessage>{error}</ErrorMessage>)
+
     return (
         <div>
             <Title>Pokemon Page</Title>
@@ -42,13 +45,7 @@ export default function PokemonPage() {
                 handlePrevious={handlePrevious}
             />
 
-            {loading ? (
-                <Loading>Loading...</Loading>
-            ) : error ? (
-                <ErrorMessage>{error}</ErrorMessage>
-            ) : (
-                <PokemonGrid pokemonList={pokemonList} />
-            )}
+            <PokemonGrid pokemonList={pokemonList} />
 
             <PokemonPagination
                 currentPage={currentPage}
