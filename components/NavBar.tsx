@@ -29,15 +29,27 @@ export const NavLink = styled.a`
   }
 `;
 
+type NavbarLinkType = {
+  title: string;
+  href: string;
+};
+
+const NAVBAR_LINKS: NavbarLinkType[] = [
+  { title: "Home", href: "/" },
+  { title: "Profile", href: "/profile" },
+];
 
 export default function NavBar() {
-    return (
-        <Nav>
-            <Titel>Pokémon Application</Titel>
-            <NavLinks>
-                <NavLink href="/">Home</NavLink>
-                <NavLink href="/profile">Profile</NavLink>
-            </NavLinks>
-        </Nav>
-    );
+  return (
+    <Nav>
+      <Titel>Pokémon Application</Titel>
+      <NavLinks>
+        {NAVBAR_LINKS.map((navLink) => (
+          <NavLink key={navLink.href} href={navLink.href}>
+            {navLink.title}
+          </NavLink>
+        ))}
+      </NavLinks>
+    </Nav>
+  );
 }
