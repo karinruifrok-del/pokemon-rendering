@@ -1,5 +1,12 @@
 import styled from 'styled-components';
 
+export const PageLayout = styled.div`
+  gap: 3rem;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 2rem;
+`;
+
 export const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(4, 1fr);
