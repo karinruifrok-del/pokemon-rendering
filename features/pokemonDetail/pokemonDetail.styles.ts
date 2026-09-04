@@ -20,6 +20,11 @@ export const PageLayout = styled.div`
   max-width: 900px;
   margin: 2rem auto;
   padding: 0 2rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 2rem;
+  }
 `;
 
 export const LeftColumn = styled.div<{ $accentColor: string }>`
@@ -27,12 +32,16 @@ export const LeftColumn = styled.div<{ $accentColor: string }>`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex: 0.8;
+  flex: 1.2;
   background-color: #fff;
   border-radius: 12px;
   border-top: 8px solid ${({ $accentColor }) => $accentColor};
   padding: 1.5rem 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  @media (max-width: 768px) {
+    width: 344px;
+  }
 `;
 
 export const RightColumn = styled.div`
@@ -41,6 +50,11 @@ export const RightColumn = styled.div`
   border-radius: 12px;
   padding: 1.5rem 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  @media (max-width: 768px) {
+    width: 344px;
+  }
+}
 `;
 
 export const Header = styled.header`
