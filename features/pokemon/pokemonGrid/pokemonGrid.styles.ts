@@ -22,11 +22,12 @@ export const Grid = styled.div`
   }
 `;
 
-export const Card = styled.div`
+export const Card = styled.button`
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #e0e0e0;
+  border: none;
   border-radius: 12px;
   padding: 1rem;
   text-align: center;
