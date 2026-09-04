@@ -1,4 +1,4 @@
-import { getPokemonDetails } from "@/features/pokemon/pokemonDetail/getPokemonDetails";
+import { getPokemonDetails } from "@/features/pokemonDetail/getPokemonDetails";
 import {
     PageLayout,
     LeftColumn,
@@ -16,7 +16,7 @@ import {
     StatRow,
     AbilityList,
     AbilityBadge,
-} from "@/features/pokemon/pokemonDetail/pokemonDetail.styles";
+} from "@/features/pokemonDetail/pokemonDetail.styles";
 
 export default async function PokemonDetails({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
