@@ -1,5 +1,5 @@
 /*Defines the structure of a Pokemon object*/
-export type Pokemon = {
+export type PokemonType = {
     id: number;
     name: string;
     image: string;
