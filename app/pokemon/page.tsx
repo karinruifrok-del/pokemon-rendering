@@ -4,7 +4,8 @@ import PokemonGrid from '../../features/pokemon/pokemonGrid/PokemonGrid';
 import PokemonPagination from '@/features/pokemon/pokemonPagination/PokemonPagination';
 import { usePokemonList } from '@/features/pokemon/hooks/usePokemonList';
 import { usePagination } from '@/features/pokemon/hooks/usePagination';
-
+import LoadingState from '@/components/LoadingState';
+import ErrorState from '@/components/ErrorState';
 
 const Title = styled.h1`
   text-align: center;
@@ -13,26 +14,12 @@ const Title = styled.h1`
   color: #1a1a1a;
 `;
 
-const Loading = styled.p`
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 1.5rem;
-  color: #666;
-`;
-
-const ErrorMessage = styled.p`
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 1.5rem;
-  color: red;
-`;
-
 export default function PokemonPage() {
     const { offset, setTotalCount, currentPage, totalPages, handleNext, handlePrevious } = usePagination();
     const { pokemonList, loading, error } = usePokemonList(offset, setTotalCount);
 
-    if (loading) return (<Loading>Loading...</Loading>)
-    if (error) return (<ErrorMessage>{error}</ErrorMessage>)
+    if (loading) return (<LoadingState />)
+    if (error) return (<ErrorState error={error} />)
 
     return (
         <div>
