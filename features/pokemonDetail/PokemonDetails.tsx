@@ -15,6 +15,7 @@ import {
     StatRow,
     AbilityList,
     AbilityBadge,
+    BackLink,
 } from "@/features/pokemonDetail/pokemonDetail.styles";
 
 export default function PokemonDetails({ pokemon }: { pokemon: any }) {
@@ -26,6 +27,8 @@ export default function PokemonDetails({ pokemon }: { pokemon: any }) {
 
     return (
         <>
+            <BackLink href="/pokemon">← Back</BackLink>
+
             <PageLayout>
                 <LeftColumn $accentColor={primaryColor}>
                     <Header>

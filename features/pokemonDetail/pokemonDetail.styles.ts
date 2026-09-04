@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import Link from 'next/link';
 
 export const TYPE_COLORS: Record<string, string> = {
   normal: '#A8A878', fire: '#F08030', water: '#6890F0', electric: '#F8D030',
@@ -17,7 +18,7 @@ export const PageLayout = styled.div`
   align-items: center;
   gap: 3rem;
   max-width: 900px;
-  margin: 5rem auto;
+  margin: 2rem auto;
   padding: 0 2rem;
 `;
 
@@ -94,8 +95,8 @@ export const TypeBadge = styled.li<{ $color: string }>`
 `;
 
 export const PokemonImage = styled.img`
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   object-fit: contain;
 `;
 
@@ -137,3 +138,26 @@ export const AbilityBadge = styled.li`
   font-size: 0.85rem;
   color: #1a1a1a;
 `;
+
+export const BackLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d32f2f;
+  border: 1px solid #d32f2f;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  margin: 2rem 0 0 6rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #d32f2f;
+    color: #fff;
+    cursor: pointer;
+  }
+`;
+
