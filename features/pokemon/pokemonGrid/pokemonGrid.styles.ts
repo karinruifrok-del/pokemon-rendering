@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import Link from "next/link";
 
 export const Grid = styled.div`
   display: grid;
@@ -35,4 +36,8 @@ export const PokemonName = styled.p`
   text-transform: capitalize;
   color: #1a1a1a;
   font-size: 1.3rem;
+`;
+
+export const DetailLink = styled(Link)`
+  text-decoration: none;
 `;
