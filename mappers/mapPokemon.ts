@@ -1,4 +1,4 @@
-import { PokemonType } from '../../types/pokemon.types';
+import { PokemonType } from "@/features/pokemon/types/pokemon.types";
 
 function extractIdFromUrl(url: string): number {
     /* Extracts the Pokemon ID from the given URL. The URL is expected to be in the format: "https://pokeapi.co/api/v2/pokemon/{id}/" */
@@ -14,10 +14,7 @@ function extractIdFromUrl(url: string): number {
     return Number(match[1]);
 }
 
-/*
-This function takes a Pokemon object with name and url properties, extracts the ID from the URL, and returns a new PokemonType object with id, name, and image properties.
-*/
-export function getPokemonImg(pokemon: { name: string, url: string }): PokemonType {
+export default function MapPokemon(pokemon: { name: string, url: string }): PokemonType {
     const id = extractIdFromUrl(pokemon.url)
     return {
         id,

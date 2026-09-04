@@ -1,5 +1,5 @@
+import MapPokemon from '@/mappers/mapPokemon';
 import { PokemonType } from '../../types/pokemon.types';
-import { getPokemonImg } from './getPokemonImg';
 
 type PokemonListResultType = {
     pokemonList: PokemonType[];
@@ -14,7 +14,7 @@ export async function getPokemonList(offset: number, limit: number): Promise<Pok
     }
     const data = await response.json();
 
-    const pokemonList = await Promise.all(data.results.map(getPokemonImg));
+    const pokemonList = data.results.map(MapPokemon);
 
     return { pokemonList, totalCount: data.count };
 }
