@@ -1,4 +1,4 @@
-import { getPokemonDetails } from "@/features/pokemonDetail/getPokemonDetails";
+import { getPokemonDetails } from "@/app/services/getPokemonDetails";
 import PokemonDetails from "@/features/pokemonDetail/PokemonDetails";
 
 export default async function PokemonDetailsPage({ params }: { params: Promise<{ id: string }> }) {
