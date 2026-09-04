@@ -1,4 +1,22 @@
 import { getPokemonDetails } from "@/features/pokemon/pokemonDetail/getPokemonDetails";
+import {
+    PageLayout,
+    LeftColumn,
+    RightColumn,
+    Header,
+    PokemonName,
+    ImageWrapper,
+    ImageBackground,
+    PokemonImage,
+    TypeList,
+    TypeBadge,
+    getTypeColor,
+    DetailsSection,
+    SectionTitle,
+    StatRow,
+    AbilityList,
+    AbilityBadge,
+} from "@/features/pokemon/pokemonDetail/pokemonDetail.styles";
 
 export default async function PokemonDetails({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -7,44 +25,54 @@ export default async function PokemonDetails({ params }: { params: Promise<{ id:
     const getStat = (name: string) =>
         pokemon.stats.find((stat: any) => stat.stat.name === name)?.base_stat ?? 0;
 
+    const primaryColor = getTypeColor(pokemon.types[0].type.name);
+
     return (
         <>
-            <header>
-                <p>{pokemon.name}</p>
-            </header>
-            <img src={pokemon.sprites.front_default} alt={`${pokemon.name} front sprite`} />
-            <ul>
-                {pokemon.types.map((type: any) => (
-                    <li key={type.type.name}>
-                        {type.type.name}
-                    </li>
-                ))}
-            </ul>
-            <section>
-                <h1>Physical</h1>
-                <div><span>Height</span><span>{pokemon.height / 10} m</span></div>
-                <div><span>Weight</span><span>{pokemon.weight / 10} kg</span></div>
-            </section>
+            <PageLayout>
+                <LeftColumn $accentColor={primaryColor}>
+                    <Header>
+                        <PokemonName>{pokemon.name}</PokemonName>
+                    </Header>
+                    <ImageWrapper>
+                        <ImageBackground $color={primaryColor}>
+                            <PokemonImage src={pokemon.sprites.front_default} alt={`${pokemon.name} front sprite`} />
+                        </ImageBackground>
+                        <TypeList>
+                            {pokemon.types.map((type: any) => (
+                                <TypeBadge key={type.type.name} $color={getTypeColor(type.type.name)}>
+                                    {type.type.name}
+                                </TypeBadge>
+                            ))}
+                        </TypeList>
+                    </ImageWrapper>
+                </LeftColumn>
+                <RightColumn>
+                    <DetailsSection>
+                        <SectionTitle>Physical</SectionTitle>
+                        <StatRow><span>Height</span><span>{pokemon.height / 10} m</span></StatRow>
+                        <StatRow><span>Weight</span><span>{pokemon.weight / 10} kg</span></StatRow>
+                    </DetailsSection>
 
-            <section>
-                <h1>Battle Stats</h1>
-                <div><span>Health</span><span>{getStat('hp')}</span></div>
-                <div><span>Power</span><span>{getStat('attack')}</span></div>
-                <div><span>Damage</span><span>{getStat('defense')}</span></div>
-                <div><span>Speed</span><span>{getStat('speed')}</span></div>
-                <div><span>Base Experience</span><span>{pokemon.base_experience}</span></div>
-            </section>
+                    <DetailsSection>
+                        <SectionTitle>Battle Stats</SectionTitle>
+                        <StatRow><span>Health</span><span>{getStat('hp')}</span></StatRow>
+                        <StatRow><span>Power</span><span>{getStat('attack')}</span></StatRow>
+                        <StatRow><span>Damage</span><span>{getStat('defense')}</span></StatRow>
+                        <StatRow><span>Speed</span><span>{getStat('speed')}</span></StatRow>2
+                        <StatRow><span>Base Experience</span><span>{pokemon.base_experience}</span></StatRow>
+                    </DetailsSection>
 
-            <section>
-                <h1>Abilities</h1>
-                <div>
-                    {pokemon.abilities.map((ability: any) => (
-                        <div key={ability.ability.name}>
-                            {ability.ability.name}
-                        </div>
-                    ))}
-                </div>
-            </section>
+                    <DetailsSection>
+                        <SectionTitle>Abilities</SectionTitle>
+                        <AbilityList>
+                            {pokemon.abilities.map((ability: any) => (
+                                <AbilityBadge key={ability.ability.name}>{ability.ability.name}</AbilityBadge>
+                            ))}
+                        </AbilityList>
+                    </DetailsSection>
+                </RightColumn>
+            </PageLayout>
         </>
     );
 }
