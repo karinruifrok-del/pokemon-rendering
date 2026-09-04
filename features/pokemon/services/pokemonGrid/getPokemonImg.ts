@@ -17,7 +17,7 @@ function extractIdFromUrl(url: string): number {
 /*
 This function takes a Pokemon object with name and url properties, extracts the ID from the URL, and returns a new PokemonType object with id, name, and image properties.
 */
-export function getPokemonDetails(pokemon: { name: string, url: string }): PokemonType {
+export function getPokemonImg(pokemon: { name: string, url: string }): PokemonType {
     const id = extractIdFromUrl(pokemon.url)
     return {
         id,
