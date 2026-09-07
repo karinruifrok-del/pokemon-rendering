@@ -19,10 +19,13 @@ import {
 } from '@/features/pokemonDetail/pokemonDetail.styles';
 import { BattleStats } from '../pokemon/types/pokemon.types';
 import mapBattleStats from '@/app/mappers/mapBattleStats';
+import mapTypes from '@/app/mappers/mapTypes';
+import mapAbilities from '@/app/mappers/mapAbilities';
 
 export default function PokemonDetails({ pokemon }: { pokemon: any }) {
-  /*set this function in a seperate file?*/
+  const types = mapTypes(pokemon);
   const stats: BattleStats = mapBattleStats(pokemon);
+  const abilities = mapAbilities(pokemon);
   const primaryColor = getTypeColor(pokemon.types[0].type.name);
 
   return (
@@ -42,12 +45,9 @@ export default function PokemonDetails({ pokemon }: { pokemon: any }) {
               />
             </ImageBackground>
             <TypeList>
-              {pokemon.types.map((type: any) => (
-                <TypeBadge
-                  key={type.type.name}
-                  $color={getTypeColor(type.type.name)}
-                >
-                  {type.type.name}
+              {types.map((typeName) => (
+                <TypeBadge key={typeName} $color={getTypeColor(typeName)}>
+                  {typeName}
                 </TypeBadge>
               ))}
             </TypeList>
@@ -93,10 +93,8 @@ export default function PokemonDetails({ pokemon }: { pokemon: any }) {
           <DetailsSection>
             <SectionTitle>Abilities</SectionTitle>
             <AbilityList>
-              {pokemon.abilities.map((ability: any) => (
-                <AbilityBadge key={ability.ability.name}>
-                  {ability.ability.name}
-                </AbilityBadge>
+              {abilities.map((abilityName) => (
+                <AbilityBadge key={abilityName}>{abilityName}</AbilityBadge>
               ))}
             </AbilityList>
           </DetailsSection>
