@@ -9,7 +9,6 @@ import {
   PokemonImage,
   TypeList,
   TypeBadge,
-  getTypeColor,
   DetailsSection,
   SectionTitle,
   StatRow,
@@ -18,6 +17,7 @@ import {
   BackLink,
 } from '@/features/pokemonDetail/pokemonDetail.styles';
 import { BattleStats } from '../pokemon/types/pokemon.types';
+import { getTypeColor } from './pokemonTypeColors';
 import mapBattleStats from '@/app/mappers/mapBattleStats';
 import mapTypes from '@/app/mappers/mapTypes';
 import mapAbilities from '@/app/mappers/mapAbilities';
