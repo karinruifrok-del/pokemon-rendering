@@ -16,11 +16,11 @@ import {
   AbilityBadge,
   BackLink,
 } from '@/features/pokemonDetail/pokemonDetail.styles';
-import { BattleStats } from '../pokemon/types/pokemon.types';
 import { getTypeColor } from './pokemonTypeColors';
 import mapBattleStats from '@/app/mappers/mapBattleStats';
 import mapTypes from '@/app/mappers/mapTypes';
 import mapAbilities from '@/app/mappers/mapAbilities';
+import { BattleStats } from '@/types/pokemon.types';
 
 export default function PokemonDetails({ pokemon }: { pokemon: any }) {
   const types = mapTypes(pokemon);

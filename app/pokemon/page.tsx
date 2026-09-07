@@ -1,11 +1,11 @@
 'use client';
 import styled from 'styled-components';
 import PokemonGrid from '../../features/pokemon/pokemonGrid/PokemonGrid';
-import PokemonPagination from '@/features/pokemon/pokemonPagination/PokemonPagination';
-import { usePokemonList } from '@/features/pokemon/hooks/usePokemonList';
-import { usePagination } from '@/features/pokemon/hooks/usePagination';
+import PokemonPagination from '../../features/pokemon/pokemonPagination/PokemonPagination';
 import LoadingState from '@/components/LoadingState';
 import ErrorState from '@/components/ErrorState';
+import { usePagination } from '@/hooks/usePagination';
+import { usePokemonList } from '@/hooks/usePokemonList';
 
 const Title = styled.h1`
   text-align: center;
