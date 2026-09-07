@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import styled from 'styled-components';
 import PokemonGrid from '../../features/pokemon/pokemonGrid/PokemonGrid';
 import PokemonPagination from '@/features/pokemon/pokemonPagination/PokemonPagination';
@@ -15,31 +15,40 @@ const Title = styled.h1`
 `;
 
 export default function PokemonPage() {
-    const { offset, setTotalCount, currentPage, totalPages, handleNext, handlePrevious } = usePagination();
-    const { pokemonList, loading, error } = usePokemonList(offset, setTotalCount);
+  const {
+    offset,
+    totalCount,
+    currentPage,
+    totalPages,
+    handleNext,
+    handlePrevious,
+  } = usePagination();
+  const { pokemonList, loading, error } = usePokemonList(offset, (count) => {
+    totalCount.current = count;
+  });
 
-    if (loading) return (<LoadingState />)
-    if (error) return (<ErrorState error={error} />)
+  if (loading) return <LoadingState />;
+  if (error) return <ErrorState error={error} />;
 
-    return (
-        <div>
-            <Title>Pokemon Page</Title>
+  return (
+    <div>
+      <Title>Pokemon Page</Title>
 
-            <PokemonPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                handleNext={handleNext}
-                handlePrevious={handlePrevious}
-            />
+      <PokemonPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handleNext={handleNext}
+        handlePrevious={handlePrevious}
+      />
 
-            <PokemonGrid pokemonList={pokemonList} />
+      <PokemonGrid pokemonList={pokemonList} />
 
-            <PokemonPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                handleNext={handleNext}
-                handlePrevious={handlePrevious}
-            />
-        </div>
-    );
-}  
+      <PokemonPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        handleNext={handleNext}
+        handlePrevious={handlePrevious}
+      />
+    </div>
+  );
+}
