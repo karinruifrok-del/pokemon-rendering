@@ -1,6 +1,14 @@
 /*Defines the structure of a Pokemon object*/
 export type Pokemon = {
-    id: number;
-    name: string;
-    image: string;
+  id: number;
+  name: string;
+  image: string;
+};
+
+export type BattleStats = {
+  hp: number;
+  attack: number;
+  defence: number;
+  speed: number;
+  baseExperience: number;
 };
