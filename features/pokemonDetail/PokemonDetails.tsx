@@ -11,7 +11,6 @@ import {
   TypeBadge,
   DetailsSection,
   SectionTitle,
-  StatRow,
   AbilityList,
   AbilityBadge,
   BackLink,
@@ -21,6 +20,7 @@ import mapBattleStats from '@/mappers/mapBattleStats';
 import mapTypes from '@/mappers/mapTypes';
 import mapAbilities from '@/mappers/mapAbilities';
 import { BattleStats, PokemonWithTypes } from '@/types/pokemon.types';
+import StatRow from '@/components/StatRow';
 
 export default function PokemonDetails({
   pokemon,
@@ -60,38 +60,17 @@ export default function PokemonDetails({
         <RightColumn>
           <DetailsSection>
             <SectionTitle>Physical</SectionTitle>
-            <StatRow>
-              <span>Height</span>
-              <span>{pokemon.height / 10} m</span>
-            </StatRow>
-            <StatRow>
-              <span>Weight</span>
-              <span>{pokemon.weight / 10} kg</span>
-            </StatRow>
+            <StatRow label="Height" value={`${pokemon.height / 10} m`} />
+            <StatRow label="Weight" value={`${pokemon.weight / 10} kg`} />
           </DetailsSection>
 
           <DetailsSection>
             <SectionTitle>Battle Stats</SectionTitle>
-            <StatRow>
-              <span>Health</span>
-              <span>{stats.hp}</span>
-            </StatRow>
-            <StatRow>
-              <span>Power</span>
-              <span>{stats.attack}</span>
-            </StatRow>
-            <StatRow>
-              <span>Damage</span>
-              <span>{stats.defence}</span>
-            </StatRow>
-            <StatRow>
-              <span>Speed</span>
-              <span>{stats.speed}</span>
-            </StatRow>
-            <StatRow>
-              <span>Base Experience</span>
-              <span>{pokemon.base_experience}</span>
-            </StatRow>
+            <StatRow label="Health" value={stats.hp} />
+            <StatRow label="Power" value={stats.attack} />
+            <StatRow label="Damage" value={stats.defence} />
+            <StatRow label="Speed" value={stats.speed} />
+            <StatRow label="Base Experience" value={stats.baseExperience} />
           </DetailsSection>
 
           <DetailsSection>

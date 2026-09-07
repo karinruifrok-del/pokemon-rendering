@@ -114,7 +114,7 @@ export const SectionTitle = styled.h2`
   margin-bottom: 0.75rem;
 `;
 
-export const StatRow = styled.div`
+export const StatRowCss = styled.div`
   display: flex;
   justify-content: space-between;
   padding: 0.5rem 0;

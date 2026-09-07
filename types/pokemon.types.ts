@@ -10,7 +10,7 @@ export type BattleStats = {
   attack: number;
   defence: number;
   speed: number;
-  base_experience: number;
+  baseExperience: number;
 };
 
 export type PokemonWithTypes = PokemonType &
