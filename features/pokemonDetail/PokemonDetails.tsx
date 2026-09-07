@@ -17,9 +17,9 @@ import {
   BackLink,
 } from '@/features/pokemonDetail/pokemonDetail.styles';
 import { getTypeColor } from './pokemonTypeColors';
-import mapBattleStats from '@/app/mappers/mapBattleStats';
-import mapTypes from '@/app/mappers/mapTypes';
-import mapAbilities from '@/app/mappers/mapAbilities';
+import mapBattleStats from '@/mappers/mapBattleStats';
+import mapTypes from '@/mappers/mapTypes';
+import mapAbilities from '@/mappers/mapAbilities';
 import { BattleStats } from '@/types/pokemon.types';
 
 export default function PokemonDetails({ pokemon }: { pokemon: any }) {
