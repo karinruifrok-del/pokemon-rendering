@@ -20,13 +20,17 @@ import { getTypeColor } from './pokemonTypeColors';
 import mapBattleStats from '@/mappers/mapBattleStats';
 import mapTypes from '@/mappers/mapTypes';
 import mapAbilities from '@/mappers/mapAbilities';
-import { BattleStats } from '@/types/pokemon.types';
+import { BattleStats, PokemonWithTypes } from '@/types/pokemon.types';
 
-export default function PokemonDetails({ pokemon }: { pokemon: any }) {
+export default function PokemonDetails({
+  pokemon,
+}: {
+  pokemon: PokemonWithTypes;
+}) {
   const types = mapTypes(pokemon);
   const stats: BattleStats = mapBattleStats(pokemon);
   const abilities = mapAbilities(pokemon);
-  const primaryColor = getTypeColor(pokemon.types[0].type.name);
+  const primaryColor = getTypeColor(pokemon.types[0]);
 
   return (
     <>

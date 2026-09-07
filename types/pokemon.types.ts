@@ -10,5 +10,16 @@ export type BattleStats = {
   attack: number;
   defence: number;
   speed: number;
-  baseExperience: number;
+  base_experience: number;
 };
+
+export type PokemonWithTypes = PokemonType &
+  BattleStats & {
+    height: number;
+    weight: number;
+    types: string[];
+    abilities: string[];
+    sprites: {
+      front_default: string;
+    };
+  };

@@ -1,9 +1,22 @@
-import { getPokemonDetails } from "@/app/services/getPokemonDetails";
-import PokemonDetails from "@/features/pokemonDetail/PokemonDetails";
+import { getPokemonDetails } from '@/app/services/getPokemonDetails';
+import PokemonDetails from '@/features/pokemonDetail/PokemonDetails';
+import { Suspense } from 'react';
+import LoadingState from '@/components/LoadingState';
 
-export default async function PokemonDetailsPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    const pokemon = await getPokemonDetails(id);
+export default async function PokemonDetailsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const pokemon = await getPokemonDetails(id);
+  if (!pokemon) {
+    return <p>Pokémon not found.</p>;
+  }
 
-    return <PokemonDetails pokemon={pokemon} />;
+  return (
+    <Suspense fallback={<LoadingState />}>
+      <PokemonDetails pokemon={pokemon} />
+    </Suspense>
+  );
 }
