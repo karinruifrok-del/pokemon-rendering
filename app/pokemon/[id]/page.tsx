@@ -1,7 +1,5 @@
 import { getPokemonDetails } from '@/services/getPokemonDetails';
 import PokemonDetails from '@/features/pokemonDetail/PokemonDetails';
-import { Suspense } from 'react';
-import LoadingState from '@/components/LoadingState';
 import { notFound } from 'next/navigation';
 
 interface IdPageProps {
@@ -15,9 +13,5 @@ export default async function PokemonDetailsPage({ params }: IdPageProps) {
     return notFound();
   }
 
-  return (
-    <Suspense fallback={<LoadingState />}>
-      <PokemonDetails pokemon={pokemon} />
-    </Suspense>
-  );
+  return <PokemonDetails pokemon={pokemon} />;
 }
