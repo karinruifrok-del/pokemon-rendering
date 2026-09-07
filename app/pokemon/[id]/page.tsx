@@ -2,6 +2,7 @@ import { getPokemonDetails } from '@/app/services/getPokemonDetails';
 import PokemonDetails from '@/features/pokemonDetail/PokemonDetails';
 import { Suspense } from 'react';
 import LoadingState from '@/components/LoadingState';
+import { notFound } from 'next/navigation';
 
 export default async function PokemonDetailsPage({
   params,
@@ -11,7 +12,7 @@ export default async function PokemonDetailsPage({
   const { id } = await params;
   const pokemon = await getPokemonDetails(id);
   if (!pokemon) {
-    return <p>Pokémon not found.</p>;
+    return notFound();
   }
 
   return (
