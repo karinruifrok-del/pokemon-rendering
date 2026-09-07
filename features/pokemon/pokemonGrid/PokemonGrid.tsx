@@ -5,6 +5,7 @@ import {
   PokemonImage,
   PokemonName,
   PageLayout,
+  DetailLink,
 } from './pokemonGrid.styles';
 
 export default function PokemonGrid({
@@ -16,10 +17,12 @@ export default function PokemonGrid({
     <PageLayout>
       <Grid>
         {pokemonList.map((pokemon) => (
-          <Card key={pokemon.id}>
-            <PokemonImage src={pokemon.image} alt={pokemon.name} />
-            <PokemonName>{pokemon.name}</PokemonName>
-          </Card>
+          <DetailLink key={pokemon.id} href={`/pokemon/${pokemon.id}`}>
+            <Card key={pokemon.id}>
+              <PokemonImage src={pokemon.image} alt={pokemon.name} />
+              <PokemonName>{pokemon.name}</PokemonName>
+            </Card>
+          </DetailLink>
         ))}
       </Grid>
     </PageLayout>

@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import Link from "next/link";
+import Link from 'next/link';
 
 export const PageLayout = styled.div`
   gap: 3rem;
@@ -32,8 +32,10 @@ export const Card = styled.button`
   border-radius: 12px;
   padding: 1rem;
   text-align: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  cursor: pointer;
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -56,4 +58,5 @@ export const PokemonName = styled.p`
 
 export const DetailLink = styled(Link)`
   text-decoration: none;
+  display: contents;
 `;
