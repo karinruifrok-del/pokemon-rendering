@@ -1,4 +1,4 @@
-import { getPokemonDetails } from '@/app/services/getPokemonDetails';
+import { getPokemonDetails } from '@/services/getPokemonDetails';
 import PokemonDetails from '@/features/pokemonDetail/PokemonDetails';
 import { Suspense } from 'react';
 import LoadingState from '@/components/LoadingState';
