@@ -4,11 +4,11 @@ import { Suspense } from 'react';
 import LoadingState from '@/components/LoadingState';
 import { notFound } from 'next/navigation';
 
-export default async function PokemonDetailsPage({
-  params,
-}: {
+interface IdPageProps {
   params: Promise<{ id: string }>;
-}) {
+}
+
+export default async function PokemonDetailsPage({ params }: IdPageProps) {
   const { id } = await params;
   const pokemon = await getPokemonDetails(id);
   if (!pokemon) {

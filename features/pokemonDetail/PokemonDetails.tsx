@@ -22,11 +22,10 @@ import mapAbilities from '@/mappers/mapAbilities';
 import { BattleStats, PokemonWithTypes } from '@/types/pokemon.types';
 import StatRow from '@/components/StatRow';
 
-export default function PokemonDetails({
-  pokemon,
-}: {
+interface PokemonDetailsPageProps {
   pokemon: PokemonWithTypes;
-}) {
+}
+export default function PokemonDetails({ pokemon }: PokemonDetailsPageProps) {
   const types = mapTypes(pokemon);
   const stats: BattleStats = mapBattleStats(pokemon);
   const abilities = mapAbilities(pokemon);
