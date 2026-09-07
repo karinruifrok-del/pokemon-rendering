@@ -1,4 +1,4 @@
-import { PokemonType } from "@/features/pokemon/types/pokemon.types";
+import { PokemonType } from "@/types/pokemon.types";
 
 function extractIdFromUrl(url: string): number {
     /* Extracts the Pokemon ID from the given URL. The URL is expected to be in the format: "https://pokeapi.co/api/v2/pokemon/{id}/" */

@@ -1,7 +1,7 @@
-import { Pokemon } from "../types/pokemon.types";
+import { PokemonType } from "../../../types/pokemon.types";
 import { Grid, Card, PokemonImage, PokemonName, PageLayout } from "./pokemonGrid.styles";
 
-export default function PokemonGrid({ pokemonList }: { pokemonList: Pokemon[] }) {
+export default function PokemonGrid({ pokemonList }: { pokemonList: PokemonType[] }) {
     return (
         <PageLayout>
             <Grid>

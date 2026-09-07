@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { PokemonType } from '../types/pokemon.types';
 import { LIMIT } from './usePagination';
-import { getPokemonList } from '../services/pokemonGrid/getPokemonList';
+import { getPokemonList } from '@/services/pokemonGrid/getPokemonList';
 
 export function usePokemonList(offset: number, setTotalCount: (count: number) => void) {
     const [pokemonList, setPokemonList] = useState<PokemonType[]>([]);
