@@ -6,6 +6,7 @@ import LoadingState from '@/components/LoadingState';
 import ErrorState from '@/components/ErrorState';
 import { usePagination } from '@/hooks/usePagination';
 import { usePokemonList } from '@/hooks/usePokemonList';
+import { useState } from 'react';
 
 const Title = styled.h1`
   text-align: center;
@@ -15,17 +16,15 @@ const Title = styled.h1`
 `;
 
 export default function PokemonPage() {
-  const {
+  const [offset, setOffset] = useState(0);
+
+  const { pokemonList, loading, error, totalCount } = usePokemonList(offset);
+
+  const { currentPage, totalPages, handleNext, handlePrevious } = usePagination(
     offset,
+    setOffset,
     totalCount,
-    currentPage,
-    totalPages,
-    handleNext,
-    handlePrevious,
-  } = usePagination();
-  const { pokemonList, loading, error } = usePokemonList(offset, (count) => {
-    totalCount.current = count;
-  });
+  );
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState error={error} />;
