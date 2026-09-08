@@ -1,16 +1,18 @@
 import { LIMIT } from './usePagination';
 import { getPokemonList } from '@/services/pokemonGrid/getPokemonList';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
 
 export function usePokemonList(offset: number) {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ['pokemonList', offset],
     queryFn: () => getPokemonList(offset, LIMIT),
-    placeholderData: keepPreviousData,
+    /* pokemons won't change during session, so set it to infinity. This doen't cause a refetch, because the data is now not stale anymore in the cache.) */
+    staleTime: Infinity,
   });
 
-  useEffect(() => {}, [data]);
+  if (isError) {
+    console.error(error);
+  }
 
   return {
     pokemonList: data?.pokemonList ?? [],
