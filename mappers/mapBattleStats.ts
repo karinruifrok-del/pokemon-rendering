@@ -1,4 +1,4 @@
-import { BattleStats } from '@/features/pokemon/types/pokemon.types';
+import { BattleStats } from '@/types/pokemon.types';
 
 export default function mapBattleStats(pokemon: any): BattleStats {
   const findStat = (name: string) =>

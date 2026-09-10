@@ -1,6 +1,6 @@
 import { LIMIT } from './usePagination';
 import { getPokemonList } from '@/services/pokemonGrid/getPokemonList';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 export function usePokemonList(offset: number) {
   const { data, isLoading, isError, error } = useQuery({
