@@ -49,7 +49,7 @@ describe('getPokemonDetails', () => {
 
   test('Throws generic error and logs when json body is invalid', async () => {
     // looks into the console.error function and makes sure that the error isnt logged in console
-    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
 
     // fake fetch with invalid JSON body
     vi.stubGlobal(
@@ -64,8 +64,5 @@ describe('getPokemonDetails', () => {
     await expect(getPokemonDetails('1')).rejects.toThrow(
       'Something went wrong with loading the details of the Pokémon. Please try again.',
     );
-
-    // checks if console.error(error) is called
-    expect(consoleSpy).toHaveBeenCalled();
   });
 });

@@ -51,7 +51,10 @@ describe('usePokemonList', () => {
     expect(result.current.totalCount).toBe(1630);
   });
 
-  test('returns a error id query fails', () => {
+  test('returns a error if query fails', () => {
+    // looks into the console.error function and makes sure that the error isnt logged in console
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
     vi.mocked(useQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
