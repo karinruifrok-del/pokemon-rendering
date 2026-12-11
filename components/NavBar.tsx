@@ -2,18 +2,18 @@ import styled from 'styled-components';
 
 export const Nav = styled.nav`
   display: flex;
-    align-items: center;
+  align-items: center;
   justify-content: space-between;
   padding: 1rem 2rem;
   background-color: #e3350d;
 `;
 
-export const Titel = styled.h1` 
+export const Titel = styled.h1`
   color: white;
   font-size: 1.2rem;
   font-weight: 700;
   margin: 0;
-`
+`;
 
 const NavLinks = styled.div`
   display: flex;
@@ -35,9 +35,10 @@ type NavbarLinkType = {
 };
 
 const NAVBAR_LINKS: NavbarLinkType[] = [
-  { title: "Home", href: "/" },
-  { title: "Pokémon", href: "/pokemon" },
-  { title: "Profile", href: "/profile" },
+  { title: 'Home', href: '/' },
+  { title: 'Pokémon', href: '/pokemon' },
+
+  { title: 'Profile', href: '/profile' },
 ];
 
 export default function NavBar() {
